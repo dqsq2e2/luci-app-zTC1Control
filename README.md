@@ -99,6 +99,17 @@ cp -r luci-app-zTC1Control/luci-app-ztc1control /path/to/openwrt/package/
 
 之后同样在 `menuconfig` 中选中即可。
 
+## Agent Skill
+
+仓库附带一个可安装的 agent skill（`skills/ztc1-control/`），封装插件安装、诊断和 API 调用：
+
+```sh
+git clone https://github.com/dqsq2e2/luci-app-zTC1Control.git /tmp/ztc1-control
+sh /tmp/ztc1-control/skills/ztc1-control/install.sh
+```
+
+安装方式、脚本和安全说明见 [`skills/ztc1-control/README.md`](skills/ztc1-control/README.md)。
+
 ## 使用
 
 1. 确认 zTC1 排插与路由器处于同一局域网，且手机 App 已为排插配网。
