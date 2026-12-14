@@ -107,4 +107,8 @@ reload_service() {
 
 service_triggers() {
 	procd_add_reload_trigger "ztc1control"
+	ztc1_load_config
+	if [ "$ZTC1_BROADCAST" = auto ] || [ "$ZTC1_BIND_IFACE" = auto ]; then
+		procd_add_interface_trigger "interface.*" lan /etc/init.d/ztc1control restart
+	fi
 }

@@ -201,6 +201,8 @@ luci-app-ztc1control/
 - 广播地址默认根据 `lan` 接口的地址与掩码自动计算，避免多网口路由器把广播发到
   WAN 口。
 
+使用自动广播地址或自动绑定接口时，LAN 接口变化后服务会重新读取接口和广播地址。
+
 ## 自动编译与发布
 
 GitHub Actions 会在以下场景自动构建：
@@ -215,8 +217,8 @@ GitHub Actions 会在以下场景自动构建：
 
 | 目标 | SDK 镜像 | 产物 |
 | --- | --- | --- |
-| OpenWrt 24.10 | `x86_64-openwrt-24.10` | `luci-app-ztc1control_1.0.2-r3_all.ipk` |
-| OpenWrt 25.12 | `x86_64-openwrt-25.12` | `luci-app-ztc1control-1.0.2-r3.apk`（`noarch`） |
+| OpenWrt 24.10 | `x86_64-openwrt-24.10` | `luci-app-ztc1control_1.0.3-r1_all.ipk` |
+| OpenWrt 25.12 | `x86_64-openwrt-25.12` | `luci-app-ztc1control-1.0.3-r1.apk`（`noarch`） |
 
 由于软件包为 `all` 架构，任一架构构建出的包均可安装到所有目标设备。
 

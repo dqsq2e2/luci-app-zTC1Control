@@ -443,7 +443,7 @@ function start() {
 			logmsg(sprintf('warning: unable to bind to device %s', BIND_DEVICE));
 	}
 
-	if (!sock.bind('0.0.0.0', LISTEN_PORT))
+	if (!sock.bind({ family: socket.AF_INET, address: '0.0.0.0', port: LISTEN_PORT }))
 		die(sprintf('unable to bind UDP port %d', LISTEN_PORT));
 
 	uloop.handle(sock, handle_readable, uloop.ULOOP_READ);
